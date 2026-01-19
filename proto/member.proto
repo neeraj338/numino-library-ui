@@ -1,0 +1,71 @@
+syntax = "proto3";
+
+package member.v1;
+
+// LibraryMember message definition
+message LibraryMember {
+    string id = 1;
+    string name = 2;
+    string email = 3;
+    string phone_no = 4;
+    string address = 5;
+}
+
+// Request messages
+message CreateLibraryMemberRequest {
+    string name = 1; // Required
+    string email = 2; // Required
+    string phone_no = 3; // Required
+    string address = 4; // Required
+}
+
+message GetLibraryMemberRequest {
+    string id = 1;
+}
+
+message UpdateLibraryMemberRequest {
+    string id = 1;
+    string name = 2;
+    string email = 3;
+    string phone_no = 4;
+    string address = 5;
+}
+
+message DeleteLibraryMemberRequest {
+    string id = 1;
+}
+
+message FindLibraryMemberByPhoneNoRequest {
+    string phone_no = 1;
+}
+
+message ListLibraryMembersRequest {
+    int32 page = 1;
+    int32 page_size = 2;
+    string search_query = 3;
+}
+
+message ListLibraryMembersResponse {
+    repeated LibraryMember members = 1;
+    int32 total_count = 2;
+    int32 page = 3;
+    int32 page_size = 4;
+}
+
+message EmptyResponse {}
+
+// LibraryMember Service definition
+service LibraryMemberService {
+    // Create a new library member
+    rpc CreateLibraryMember(CreateLibraryMemberRequest) returns (LibraryMember);
+    // Get a library member by ID
+    rpc GetLibraryMember(GetLibraryMemberRequest) returns (LibraryMember);
+    // Update a library member
+    rpc UpdateLibraryMember(UpdateLibraryMemberRequest) returns (LibraryMember);
+    // Delete a library member
+    rpc DeleteLibraryMember(DeleteLibraryMemberRequest) returns (EmptyResponse);
+    // Find a library member by phone number
+    rpc FindLibraryMemberByPhoneNo(FindLibraryMemberByPhoneNoRequest) returns (LibraryMember);
+    // List all library members with pagination
+    rpc ListLibraryMembers(ListLibraryMembersRequest) returns (ListLibraryMembersResponse);
+}

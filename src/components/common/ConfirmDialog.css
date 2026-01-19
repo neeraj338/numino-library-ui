@@ -1,0 +1,143 @@
+.confirm-dialog-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  backdrop-filter: blur(2px);
+}
+
+.confirm-dialog {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  max-width: 500px;
+  width: 90%;
+  animation: slideIn 0.2s ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-20px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.confirm-dialog-header {
+  padding: 24px 24px 16px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.dialog-title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  color: #1f2937;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dialog-title::before {
+  content: "";
+  width: 24px;
+  height: 24px;
+  background-size: contain;
+  display: inline-block;
+}
+
+.dialog-title.danger::before {
+  content: "⚠️";
+}
+
+.dialog-title.warning::before {
+  content: "⚠️";
+}
+
+.dialog-title.info::before {
+  content: "ℹ️";
+}
+
+.confirm-dialog-body {
+  padding: 20px 24px;
+}
+
+.confirm-dialog-body p {
+  margin: 0;
+  color: #4b5563;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.confirm-dialog-footer {
+  padding: 16px 24px 24px;
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+}
+
+.dialog-button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  min-width: 80px;
+}
+
+.cancel-button {
+  background-color: #f3f4f6;
+  color: #374151;
+}
+
+.cancel-button:hover {
+  background-color: #e5e7eb;
+}
+
+.confirm-button {
+  color: white;
+}
+
+.confirm-button.danger {
+  background-color: #dc2626;
+}
+
+.confirm-button.danger:hover {
+  background-color: #b91c1c;
+}
+
+.confirm-button.warning {
+  background-color: #f59e0b;
+}
+
+.confirm-button.warning:hover {
+  background-color: #d97706;
+}
+
+.confirm-button.info {
+  background-color: #3b82f6;
+}
+
+.confirm-button.info:hover {
+  background-color: #2563eb;
+}
+
+.dialog-button:active {
+  transform: scale(0.98);
+}
+
+.dialog-button:focus-visible {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+}

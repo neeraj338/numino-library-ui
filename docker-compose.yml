@@ -1,0 +1,15 @@
+version: "3.8"
+
+services:
+  envoy:
+    image: envoyproxy/envoy:v1.31-latest
+    container_name: numino-envoy-proxy
+    ports:
+      - "8080:8080" # gRPC-Web proxy
+      - "9901:9901" # Admin interface
+    volumes:
+      - ./envoy.yaml:/etc/envoy/envoy.yaml:ro
+    command: /usr/local/bin/envoy -c /etc/envoy/envoy.yaml
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped

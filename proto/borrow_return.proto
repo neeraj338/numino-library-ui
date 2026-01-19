@@ -1,0 +1,90 @@
+syntax = "proto3";
+
+package borrow.v1;
+
+// Borrow status enumeration
+enum BorrowStatus {
+    BORROWED = 0;
+    RETURNED = 1;
+}
+
+// Request to borrow a book
+message BorrowRequest {
+    string book_id = 1;
+    string member_id = 2;
+}
+
+// Response containing active borrow details
+message BorrowRecord {
+    string borrow_id = 1;
+    string book_id = 2;
+    string member_id = 3;
+    string date_borrowed = 4;
+}
+
+// Request to return a book
+message ReturnRequest {
+    string book_id = 1;
+    string member_id = 2;
+}
+
+// Request to get borrower by book ID
+message GetBorrowerByBookIdRequest {
+    string book_id = 1;
+}
+
+// Response containing borrower information
+message BorrowerInfo {
+    string borrow_id = 1;
+    string book_id = 2;
+    string member_id = 3;
+    string date_borrowed = 4;
+    string member_name = 5;
+    string member_email = 6;
+    string member_phone_no = 7;
+    string member_address = 8;
+    string book_name = 9;
+}
+
+// Request to list all active borrows
+message ListAllBorrowRequest {
+    // Maximum number of items to return per page (default: 10, max: 100)
+    int32 page_size = 1;
+    // Page number (1-based, default: 1)
+    int32 page_number = 2;
+}
+
+// Response containing list of all active borrows
+message ListAllBorrowResponse {
+    repeated BorrowerInfo borrows = 1;
+    // Total number of active borrows
+    int32 total_count = 2;
+    // Current page number
+    int32 page_number = 3;
+    // Number of items per page
+    int32 page_size = 4;
+    // Total number of pages
+    int32 total_pages = 5;
+}
+
+// Borrow history entry
+message BorrowHistoryRecord {
+    string history_id = 1;
+    string book_id = 2;
+    string member_id = 3;
+    string borrowed_date = 4;
+    string return_date = 5;
+    BorrowStatus status = 6;
+}
+
+// Borrow and return service
+service BorrowReturnService {
+    // Borrow a book for a member
+    rpc BorrowBook(BorrowRequest) returns (BorrowRecord);
+    // Return a borrowed book
+    rpc ReturnBook(ReturnRequest) returns (BorrowHistoryRecord);
+    // Get borrower information by book ID
+    rpc GetBorrowerByBookId(GetBorrowerByBookIdRequest) returns (BorrowerInfo);
+    // List all active borrows
+    rpc ListAllBorrow(ListAllBorrowRequest) returns (ListAllBorrowResponse);
+}

@@ -1,0 +1,85 @@
+syntax = "proto3";
+
+package book.v1;
+
+// Book status enumeration
+enum BookStatus {
+    AVAILABLE = 0; // Default status
+    BORROWED = 1;
+}
+
+// Book message definition
+message Book {
+    string book_id = 1;
+    string title = 2;
+    string author = 3;
+    string isbn = 4;
+    int32 publication_year = 5;
+    string publisher = 6;
+    string genre = 7;
+    string description = 8;
+    double price = 9;
+    int32 pages = 10;
+    BookStatus status = 11;
+    string created_at = 12;
+    string updated_at = 13;
+}
+
+// Request messages
+message CreateBookRequest {
+    string title = 1;
+    string author = 2;
+    string isbn = 3;
+    int32 publication_year = 4;
+    string publisher = 5;
+    string genre = 6;
+    string description = 7;
+    double price = 8;
+    int32 pages = 9;
+}
+
+message GetBookRequest {
+    string book_id = 1;
+}
+
+message UpdateBookRequest {
+    string book_id = 1;
+    string title = 2;
+    string author = 3;
+    string isbn = 4;
+    int32 publication_year = 5;
+    string publisher = 6;
+    string genre = 7;
+    string description = 8;
+    double price = 9;
+    int32 pages = 10;
+    BookStatus status = 11;
+}
+
+message DeleteBookRequest {
+    string book_id = 1;
+}
+
+message ListBooksRequest {
+    int32 page = 1;
+    int32 page_size = 2;
+    string search_query = 3;
+}
+
+message ListBooksResponse {
+    repeated Book books = 1;
+    int32 total_count = 2;
+    int32 page = 3;
+    int32 page_size = 4;
+}
+
+message EmptyResponse {}
+
+// Book Service definition
+service BookService {
+    rpc CreateBook(CreateBookRequest) returns (Book);
+    rpc GetBook(GetBookRequest) returns (Book);
+    rpc UpdateBook(UpdateBookRequest) returns (Book);
+    rpc DeleteBook(DeleteBookRequest) returns (EmptyResponse);
+    rpc ListBooks(ListBooksRequest) returns (ListBooksResponse);
+}
